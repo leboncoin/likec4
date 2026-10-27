@@ -16,7 +16,7 @@ import { CompareModelProvider } from '../components/model-diff/CompareModelProvi
 import { ModelDiffPanel, useCompareView } from '../components/model-diff/ModelDiffPanel'
 import { NotFound } from '../components/NotFound'
 import { useLikeC4ModelAtom } from '../context/safeCtx'
-import { useCurrentProject, useCurrentView } from '../hooks'
+import { useCurrentProject, useCurrentView, useNavigateToProject } from '../hooks'
 import { useRelationshipBrowserScope } from '../relationship-browser/scope'
 import { FocusElementFromUrl, ListenForDiagramStateChanges, OpenRelationshipBrowserFromUrl } from './ViewReact'
 
@@ -40,6 +40,7 @@ export function ViewEditor() {
       search: true,
     })
   })
+  const onNavigateToProject = useNavigateToProject()
 
   if (!view) {
     return <NotFound />
@@ -76,6 +77,7 @@ export function ViewEditor() {
       enableCompareWithLatest={!isComparing}
       dynamicViewVariant={dynamic}
       onNavigateTo={onNavigateTo}
+      onNavigateToProject={onNavigateToProject}
       onOpenSource={(params) => openSourceInEditor({ ...params, projectId: project.id })}
       onLayoutTypeChange={setLayoutType}
       onLogoClick={() => {
