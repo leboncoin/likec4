@@ -43,10 +43,11 @@ ARGUMENTS
 
 OPTIONS
 
-          `--stdio`    use stdio transport (this is default)
-           `--http`    use streamable http transport
-  `--port=<number>`    change http port (default: 33335)
-       `--no-watch`    disable watch for changes (consume less resources if you have static workspace)
+                      `--stdio`    use stdio transport (this is default)
+                       `--http`    use streamable http transport
+              `--port=<number>`    change http port (default: 33335)
+  `--allowed-origins=<origins>`    comma-separated origins allowed to call the http server from a browser (default: any)
+                   `--no-watch`    disable watch for changes (consume less resources if you have static workspace)
 ```
 
 ## Available tools

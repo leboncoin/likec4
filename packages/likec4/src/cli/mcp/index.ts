@@ -31,6 +31,11 @@ const mcpCmd = <T>(yargs: Argv<T>) => {
             description: 'enables http transport and sets the port',
             conflicts: 'stdio',
           })
+          .option('allowed-origins', {
+            string: true,
+            description: 'comma-separated origins allowed to call the http server from a browser (default: any)',
+            conflicts: 'stdio',
+          })
           .option('use-dot', useDotBin)
           .option('log-level', logLevel)
           .option('verbose', verbose)
@@ -49,7 +54,8 @@ ${k.green('$0 mcp -p 1234')}
             colors: k.isColorSupported,
             logLevel: args.verbose ? verboseLogLevel : args.logLevel,
           })
-          await startHttpMcp(args.path, args.useDot, args.port)
+          const allowedOrigins = args.allowedOrigins?.split(',').map(o => o.trim()).filter(Boolean)
+          await startHttpMcp(args.path, args.useDot, args.port, allowedOrigins)
         } else {
           configureLanguageServerLogger({
             useStdErr: true,
@@ -62,10 +68,10 @@ ${k.green('$0 mcp -p 1234')}
     })
 }
 
-async function startHttpMcp(path: string, useDotBin: boolean, port = 33335) {
+async function startHttpMcp(path: string, useDotBin: boolean, port = 33335, allowedOrigins?: string[]) {
   await startLikeC4MCP({
     workspacePath: path,
-    mcp: { port },
+    mcp: { port, allowedOrigins },
     watch: true,
     configureLogger: false,
     graphviz: useDotBin ? 'binary' : 'wasm',
