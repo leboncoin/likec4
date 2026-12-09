@@ -159,6 +159,12 @@ When the http server is reachable from a network, restrict the browser origins a
 likec4 mcp --http --allowed-origins https://architecture.example.com
 ```
 
+When the server is shared, leave out the tools that write to the workspace (`apply-semantic-layout`):
+
+```sh
+likec4 mcp --http --read-only
+```
+
 #### Using `@likec4/mcp` package
 
 Example configuration:

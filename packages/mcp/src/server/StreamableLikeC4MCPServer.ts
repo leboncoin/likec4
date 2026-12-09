@@ -9,14 +9,14 @@ import { cors } from 'hono/cors'
 import type { AsyncDisposable } from 'langium'
 import { setMcpServerCtx } from '../ctx'
 import { logger } from '../utils'
-import { createMCPServer } from './createMCPServer'
+import { type CreateMCPServerOptions, createMCPServer } from './createMCPServer'
 import type { LikeC4MCPServer } from './StdioLikeC4MCPServer'
 
 type Bindings = HttpBindings & {
   /* ... */
 }
 
-export interface StreamableLikeC4MCPServerOptions {
+export interface StreamableLikeC4MCPServerOptions extends CreateMCPServerOptions {
   /**
    * Origins allowed to call the server from a browser.
    * A request with another `Origin` header is rejected with 403; a request without one (non-browser client) passes.
@@ -173,7 +173,7 @@ export class StreamableLikeC4MCPServer implements LikeC4MCPServer, AsyncDisposab
     logger.info('Starting MCP server on port {port}', { port })
     this._port = port
     this.server = await startServer({
-      factory: () => createMCPServer(this.services),
+      factory: () => createMCPServer(this.services, this.options),
       port,
       options: this.options,
     })

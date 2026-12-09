@@ -46,6 +46,12 @@ const main = defineCommand({
       default: true,
       required: false,
     },
+    'read-only': {
+      type: 'boolean',
+      description: 'do not register the tools that write to the workspace (apply-semantic-layout)',
+      default: false,
+      required: false,
+    },
     workspace: {
       type: 'positional',
       description: 'change workspace, can be set by LIKEC4_WORKSPACE env',
@@ -76,6 +82,7 @@ const main = defineCommand({
       mcp: useStdio ? 'stdio' : { port, allowedOrigins },
       configureLogger: true,
       watch: args.watch,
+      readOnly: args['read-only'],
     })
   },
 })

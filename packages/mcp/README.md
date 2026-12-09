@@ -48,6 +48,7 @@ OPTIONS
               `--port=<number>`    change http port (default: 33335)
   `--allowed-origins=<origins>`    comma-separated origins allowed to call the http server from a browser (default: any)
                    `--no-watch`    disable watch for changes (consume less resources if you have static workspace)
+                  `--read-only`    do not register the tools that write to the workspace (apply-semantic-layout)
 ```
 
 ## Available tools
