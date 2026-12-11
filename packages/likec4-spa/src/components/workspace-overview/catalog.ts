@@ -1,5 +1,6 @@
 import type { LayoutedProjectsView } from '@likec4/core'
 import type { ProjectId } from '@likec4/core/types'
+import { filterProjects } from '@likec4/diagram'
 
 /**
  * Cross-project link: how many relationships go to (or come from) another project
@@ -123,13 +124,14 @@ export function buildProjectsCatalog(
 }
 
 /**
- * Sorts projects for the cards and the table
+ * Filters (by id, title or path, `*` as wildcard) and sorts projects for the cards and the table
  */
 export function selectProjects(
   projects: ReadonlyArray<CatalogProject>,
   sort: CatalogSort,
+  query = '',
 ): CatalogProject[] {
-  return [...projects].sort((a, b) => {
+  return [...filterProjects(projects, query)].sort((a, b) => {
     switch (true) {
       case sort === 'elements':
         return (b.elements ?? 0) - (a.elements ?? 0) || a.title.localeCompare(b.title)
