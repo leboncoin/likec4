@@ -8,9 +8,12 @@ import type { Readable, Writable } from 'node:stream'
 import { isDevelopment } from 'std-env'
 import k from 'tinyrainbow'
 import { setLanguageServicesCtx } from './ctx'
+import type { HttpAuthOptions } from './server/auth'
 import { StdioLikeC4MCPServer } from './server/StdioLikeC4MCPServer'
 import { StreamableLikeC4MCPServer } from './server/StreamableLikeC4MCPServer'
 import { logger } from './utils'
+
+export { httpAuthFromArgs, type HttpAuthOptions } from './server/auth'
 
 export interface FromWorkspaceOptions {
   /**
@@ -22,8 +25,13 @@ export interface FromWorkspaceOptions {
    * Whether to start MCP server
    * @default 'stdio' (use stdio transport), set to { port: number } to use streamable http transport
    * (`allowedOrigins`: origins allowed to call it from a browser, any by default)
+   * (`auth`: OAuth access token required on `/mcp`, none by default)
    */
-  mcp?: 'stdio' | { port: number; allowedOrigins?: ReadonlyArray<string> | undefined }
+  mcp?: 'stdio' | {
+    port: number
+    allowedOrigins?: ReadonlyArray<string> | undefined
+    auth?: HttpAuthOptions | undefined
+  }
   /**
    * Whether to configure the logger. Set this to false if you want to configure the logger yourself before calling `fromWorkspace`.
    * @default true
@@ -122,6 +130,7 @@ export async function initLikeC4MCP(
     ? new StdioLikeC4MCPServer(services, { ...opts.stdio, readOnly: opts.readOnly })
     : new StreamableLikeC4MCPServer(services, opts.mcp.port, {
       allowedOrigins: opts.mcp.allowedOrigins,
+      auth: opts.mcp.auth,
       readOnly: opts.readOnly,
     })
 
